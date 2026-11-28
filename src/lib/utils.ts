@@ -2,6 +2,29 @@ export function formatMmk(amount: number): string {
   return new Intl.NumberFormat('en-US').format(Math.round(amount));
 }
 
+export function resolveAssetUrl(url?: string | null): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  if (base !== '/' && trimmed.startsWith(base)) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/')) {
+    return `${base}${trimmed.slice(1)}`;
+  }
+  return `${base}${trimmed}`;
+}
+
 export async function compressImageToDataUrl(file: File, maxSize = 640): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

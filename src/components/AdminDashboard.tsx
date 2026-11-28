@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { STATUS_LABELS, t } from '../i18n';
-import { compressImageToDataUrl, formatMmk } from '../lib/utils';
+import { compressImageToDataUrl, formatMmk, resolveAssetUrl } from '../lib/utils';
 import { GAME_ARTWORK } from '../data/defaultCatalogData';
 import {
   Banner,
@@ -813,7 +813,7 @@ export const AdminDashboard: React.FC = () => {
                                 className="inline-flex items-center gap-2 p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-sky-400/35 cursor-pointer"
                               >
                                 <img
-                                  src={wt.screenshotUrl}
+                                  src={resolveAssetUrl(wt.screenshotUrl)}
                                   alt="Payment receipt slip"
                                   referrerPolicy="no-referrer"
                                   className="w-16 h-16 rounded-lg object-cover"
@@ -966,7 +966,7 @@ export const AdminDashboard: React.FC = () => {
               >
                 <div className="flex items-start gap-3">
                   <img
-                    src={prod.imageUrl || GAME_ARTWORK.mlbb}
+                    src={resolveAssetUrl(prod.imageUrl || GAME_ARTWORK.mlbb)}
                     alt={prod.name}
                     referrerPolicy="no-referrer"
                     className="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0"
@@ -1062,7 +1062,7 @@ export const AdminDashboard: React.FC = () => {
               <div key={cat.id} className="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={cat.imageUrl}
+                    src={resolveAssetUrl(cat.imageUrl)}
                     alt={cat.name}
                     referrerPolicy="no-referrer"
                     className="w-14 h-14 rounded-xl object-cover border border-white/10 shrink-0"
@@ -1167,7 +1167,7 @@ export const AdminDashboard: React.FC = () => {
                 <div key={b.id} className="glass-card rounded-2xl overflow-hidden">
                   <div className="h-36 relative">
                     <img
-                      src={b.imageUrl}
+                      src={resolveAssetUrl(b.imageUrl)}
                       alt={b.title}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
@@ -1472,7 +1472,7 @@ export const AdminDashboard: React.FC = () => {
                   className="w-full rounded-2xl bg-black/50 border border-white/15 p-2 cursor-pointer"
                 >
                   <img
-                    src={liveInspectOrder.screenshotUrl}
+                    src={resolveAssetUrl(liveInspectOrder.screenshotUrl)}
                     alt="Order payment receipt slip"
                     referrerPolicy="no-referrer"
                     className="w-full max-h-60 object-contain rounded-xl mx-auto"
@@ -1699,7 +1699,7 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex items-center gap-3">
                 {editingProduct.imageUrl && (
                   <img
-                    src={editingProduct.imageUrl}
+                    src={resolveAssetUrl(editingProduct.imageUrl)}
                     alt="Preview"
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0"
@@ -2245,7 +2245,7 @@ export const AdminDashboard: React.FC = () => {
                   className="w-full rounded-2xl bg-black/50 border border-white/15 p-2 cursor-pointer"
                 >
                   <img
-                    src={liveInspectTopup.screenshotUrl}
+                    src={resolveAssetUrl(liveInspectTopup.screenshotUrl)}
                     alt="Full payment screenshot"
                     referrerPolicy="no-referrer"
                     className="w-full max-h-[48vh] object-contain rounded-xl mx-auto"
@@ -2344,7 +2344,7 @@ export const AdminDashboard: React.FC = () => {
               </button>
             </div>
             <img
-              src={previewSlip}
+              src={resolveAssetUrl(previewSlip)}
               alt="Full payment screenshot"
               referrerPolicy="no-referrer"
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-black/50"

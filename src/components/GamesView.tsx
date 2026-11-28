@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n';
-import { compressImageToDataUrl, formatMmk } from '../lib/utils';
+import { compressImageToDataUrl, formatMmk, resolveAssetUrl } from '../lib/utils';
 import { GAME_ARTWORK } from '../data/defaultCatalogData';
 import { Product } from '../types';
 
@@ -431,7 +431,7 @@ export const GamesView: React.FC = () => {
               className="absolute inset-0 opacity-30 blur-xl scale-110 pointer-events-none"
             >
               <img
-                src={activeCategory.imageUrl || GAME_ARTWORK.mlbb}
+                src={resolveAssetUrl(activeCategory.imageUrl || GAME_ARTWORK.mlbb)}
                 alt=""
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -441,7 +441,7 @@ export const GamesView: React.FC = () => {
             <div className="relative p-4 sm:p-5 flex items-center gap-4">
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-300/60 bg-[#050C1F] shrink-0 shadow-[0_0_24px_-4px_rgba(56,189,248,0.5)]">
                 <img
-                  src={activeCategory.imageUrl || GAME_ARTWORK.mlbb}
+                  src={resolveAssetUrl(activeCategory.imageUrl || GAME_ARTWORK.mlbb)}
                   alt={activeCategory.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
@@ -600,7 +600,7 @@ export const GamesView: React.FC = () => {
 
                             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#060E24] border border-sky-400/25 mt-2 shrink-0">
                               <img
-                                src={prod.imageUrl || activeCategory.imageUrl || GAME_ARTWORK.mlbb}
+                                src={resolveAssetUrl(prod.imageUrl || activeCategory.imageUrl || GAME_ARTWORK.mlbb)}
                                 alt={prod.name}
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover object-top"

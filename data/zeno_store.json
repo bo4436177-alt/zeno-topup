@@ -2,9 +2,7 @@
   "users": [],
   "orders": [],
   "notifications": [],
-  "adminConfig": {
-    "sessionSecret": "8b5be4298f0a358c788a6de81044999f6cfd24d2f2f81b3cedc96002a46d93f8"
-  },
+  "adminConfig": {},
   "categories": [
     {
       "id": "cat_mlbb",

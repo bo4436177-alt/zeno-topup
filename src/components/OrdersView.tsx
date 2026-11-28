@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { STATUS_LABELS, t } from '../i18n';
-import { compressImageToDataUrl, formatMmk } from '../lib/utils';
+import { compressImageToDataUrl, formatMmk, resolveAssetUrl } from '../lib/utils';
 import { Order, OrderStatus } from '../types';
 import { StatusBadge } from './StatusBadge';
 import { AuthCard } from './AuthCard';
@@ -443,7 +443,7 @@ export const OrdersView: React.FC = () => {
                       className="inline-flex items-center gap-2 p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-sky-400/35 cursor-pointer"
                     >
                       <img
-                        src={activeOrder.screenshotUrl}
+                        src={resolveAssetUrl(activeOrder.screenshotUrl)}
                         alt="Payment receipt slip"
                         referrerPolicy="no-referrer"
                         className="w-10 h-10 rounded-lg object-cover"
@@ -803,7 +803,7 @@ export const OrdersView: React.FC = () => {
                 </span>
                 <div className="rounded-2xl bg-black/50 border border-white/15 p-2">
                   <img
-                    src={fullReceiptOrder.screenshotUrl}
+                    src={resolveAssetUrl(fullReceiptOrder.screenshotUrl)}
                     alt="Order payment receipt slip"
                     referrerPolicy="no-referrer"
                     className="w-full max-h-[50vh] object-contain rounded-xl mx-auto"
@@ -839,7 +839,7 @@ export const OrdersView: React.FC = () => {
               </button>
             </div>
             <img
-              src={previewSlipUrl}
+              src={resolveAssetUrl(previewSlipUrl)}
               alt="Full payment screenshot"
               referrerPolicy="no-referrer"
               className="w-full max-h-[75vh] object-contain rounded-2xl bg-black/50"

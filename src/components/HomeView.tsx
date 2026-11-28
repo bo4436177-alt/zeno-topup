@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n';
-import { formatMmk } from '../lib/utils';
+import { formatMmk, resolveAssetUrl } from '../lib/utils';
 import { GAME_ARTWORK } from '../data/defaultCatalogData';
 import { StatusBadge } from './StatusBadge';
 
@@ -251,7 +251,7 @@ export const HomeView: React.FC = () => {
               >
                 <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-300/50 bg-[#050C1F] shrink-0">
                   <img
-                    src={vpnCat?.imageUrl || GAME_ARTWORK.vpnLogo}
+                    src={resolveAssetUrl(vpnCat?.imageUrl || GAME_ARTWORK.vpnLogo)}
                     alt="VPN Services"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -287,7 +287,7 @@ export const HomeView: React.FC = () => {
                     className="rounded-xl p-2 bg-[#07112B] hover:bg-[#0D1E4A] border border-sky-400/30 hover:border-cyan-300/70 text-left transition-all cursor-pointer flex items-center gap-2"
                   >
                     <img
-                      src={vp.imageUrl || GAME_ARTWORK.vpnLogo}
+                      src={resolveAssetUrl(vp.imageUrl || GAME_ARTWORK.vpnLogo)}
                       alt={vp.name}
                       referrerPolicy="no-referrer"
                       className="w-9 h-9 rounded-lg object-cover border border-sky-400/30 shrink-0"
@@ -313,7 +313,7 @@ export const HomeView: React.FC = () => {
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-11 h-11 rounded-xl bg-white p-1 border border-sky-300/60 shrink-0 overflow-hidden">
             <img
-              src={GAME_ARTWORK.logo}
+              src={resolveAssetUrl(GAME_ARTWORK.logo)}
               alt="Zeno TopUp App"
               referrerPolicy="no-referrer"
               className="w-full h-full object-contain"
@@ -377,7 +377,7 @@ export const HomeView: React.FC = () => {
           <div className="p-4 sm:p-6 flex flex-row items-center gap-4 sm:gap-7">
             <div className="w-28 sm:w-44 lg:w-48 aspect-[3/4] rounded-2xl overflow-hidden border border-sky-300/35 bg-[#050C1F] shrink-0 shadow-xl">
               <img
-                src={currentBanner.imageUrl || GAME_ARTWORK.adminAnnouncement}
+                src={resolveAssetUrl(currentBanner.imageUrl || GAME_ARTWORK.adminAnnouncement)}
                 alt={lang === 'mm' ? currentBanner.titleMm : currentBanner.title}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
@@ -515,7 +515,7 @@ export const HomeView: React.FC = () => {
                 >
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#050C1F]">
                     <img
-                      src={cat.imageUrl || GAME_ARTWORK.mlbb}
+                      src={resolveAssetUrl(cat.imageUrl || GAME_ARTWORK.mlbb)}
                       alt={cat.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -574,7 +574,7 @@ export const HomeView: React.FC = () => {
               >
                 <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#050C1F] shrink-0 border border-sky-400/25">
                   <img
-                    src={prod.imageUrl || GAME_ARTWORK.mlbb}
+                    src={resolveAssetUrl(prod.imageUrl || GAME_ARTWORK.mlbb)}
                     alt={prod.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"

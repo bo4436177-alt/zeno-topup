@@ -17,7 +17,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { GAME_ARTWORK, VPN_JPY_GALLERY } from '../data/defaultCatalogData';
 import { t } from '../i18n';
-import { compressImageToDataUrl, formatMmk } from '../lib/utils';
+import { compressImageToDataUrl, formatMmk, resolveAssetUrl } from '../lib/utils';
 
 const FALLBACK_KPAY_NUMBER = '09663688432';
 
@@ -47,7 +47,7 @@ export const VpnServicesView: React.FC = () => {
         slug: 'vpn-services',
         description: 'High-speed, secure VPN plans — VPN $, VPN €, and VPN ¥ packages.',
         descriptionMm: 'မြန်ဆန်လုံခြုံသော VPN $ / VPN € / VPN ¥ ပက်ကေ့ချ်များ ဝယ်ယူနိုင်ပါသည်။',
-        imageUrl: GAME_ARTWORK.vpnLogo,
+        imageUrl: resolveAssetUrl(GAME_ARTWORK.vpnLogo),
         requiresServerId: false,
         playerIdLabel: 'Telegram / Phone or Email',
         playerIdLabelMm: 'Telegram / ဖုန်း သို့မဟုတ် အီးမေးလ်',
@@ -216,7 +216,7 @@ export const VpnServicesView: React.FC = () => {
           className="absolute inset-0 opacity-25 blur-xl scale-110 pointer-events-none"
         >
           <img
-            src={vpnCategory?.imageUrl || GAME_ARTWORK.vpnLogo}
+            src={resolveAssetUrl(vpnCategory?.imageUrl || GAME_ARTWORK.vpnLogo)}
             alt=""
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
@@ -226,7 +226,7 @@ export const VpnServicesView: React.FC = () => {
         <div className="relative p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-sky-300/60 bg-[#050C1F] shrink-0 shadow-[0_0_24px_-4px_rgba(56,189,248,0.5)]">
             <img
-              src={vpnCategory?.imageUrl || GAME_ARTWORK.vpnLogo}
+              src={resolveAssetUrl(vpnCategory?.imageUrl || GAME_ARTWORK.vpnLogo)}
               alt={vpnCategory?.name || 'VPN Services'}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
@@ -335,7 +335,7 @@ export const VpnServicesView: React.FC = () => {
                     >
                       <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#060E24] border border-sky-400/35 shadow-md">
                         <img
-                          src={gallery[safeSlideIdx]}
+                          src={resolveAssetUrl(gallery[safeSlideIdx])}
                           alt={`${prod.name} preview ${safeSlideIdx + 1}`}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
@@ -390,7 +390,7 @@ export const VpnServicesView: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#060E24] border border-sky-400/30 shrink-0 shadow-md">
                         <img
-                          src={prod.imageUrl || GAME_ARTWORK.vpnLogo}
+                          src={resolveAssetUrl(prod.imageUrl || GAME_ARTWORK.vpnLogo)}
                           alt={prod.name}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
@@ -471,7 +471,7 @@ export const VpnServicesView: React.FC = () => {
             <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src={selectedProduct.imageUrl || GAME_ARTWORK.vpnLogo}
+                  src={resolveAssetUrl(selectedProduct.imageUrl || GAME_ARTWORK.vpnLogo)}
                   alt={selectedProduct.name}
                   referrerPolicy="no-referrer"
                   className="w-11 h-11 rounded-xl object-cover border border-sky-400/40 shrink-0"

@@ -17,7 +17,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { GAME_ARTWORK } from '../data/defaultCatalogData';
 import { t } from '../i18n';
-import { formatMmk } from '../lib/utils';
+import { formatMmk, resolveAssetUrl } from '../lib/utils';
 import { AppTab } from '../types';
 
 export const Header: React.FC = () => {
@@ -97,7 +97,7 @@ export const Header: React.FC = () => {
         >
           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 shadow-[0_0_16px_rgba(56,189,248,0.35)] border border-sky-300/60 overflow-hidden shrink-0">
             <img
-              src={GAME_ARTWORK.logo}
+              src={resolveAssetUrl(GAME_ARTWORK.logo)}
               alt="Zeno TopUp Logo"
               referrerPolicy="no-referrer"
               className="w-full h-full object-contain"
@@ -470,7 +470,7 @@ export const Header: React.FC = () => {
                         className="flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-blue-500/20 border border-sky-400/20 text-left transition-colors cursor-pointer"
                       >
                         <img
-                          src={cat.imageUrl}
+                          src={resolveAssetUrl(cat.imageUrl)}
                           alt={cat.name}
                           referrerPolicy="no-referrer"
                           className="w-10 h-10 rounded-lg object-cover shrink-0"

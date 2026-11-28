@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { t } from '../i18n';
+import { resolveAssetUrl } from '../lib/utils';
 
 export const MessagesView: React.FC = () => {
   const {
@@ -74,7 +75,7 @@ export const MessagesView: React.FC = () => {
                   }`}
                 >
                   <img
-                    src={b.imageUrl}
+                    src={resolveAssetUrl(b.imageUrl)}
                     alt={lang === 'mm' ? b.titleMm : b.title}
                     referrerPolicy="no-referrer"
                     className="w-14 h-16 rounded-xl object-cover object-top border border-white/15 shrink-0"

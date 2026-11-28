@@ -15,7 +15,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { GAME_ARTWORK } from '../data/defaultCatalogData';
 import { t } from '../i18n';
-import { compressImageToDataUrl, formatMmk } from '../lib/utils';
+import { compressImageToDataUrl, formatMmk, resolveAssetUrl } from '../lib/utils';
 import { WalletTopupRequest } from '../types';
 
 const PRESET_AMOUNTS = [5000, 10000, 20000, 50000, 100000];
@@ -25,7 +25,7 @@ const PaymentBrandCard: React.FC<{ code: string }> = ({ code }) => {
     return (
       <div className="w-28 h-14 rounded-xl bg-[#0054A6] flex items-center justify-center px-2 gap-1.5 border border-sky-300/40 shrink-0 shadow-md overflow-hidden">
         <img
-          src={GAME_ARTWORK.kpayLogo}
+          src={resolveAssetUrl(GAME_ARTWORK.kpayLogo)}
           alt="KBZPay"
           referrerPolicy="no-referrer"
           className="w-10 h-10 rounded-lg object-cover shrink-0"
@@ -40,7 +40,7 @@ const PaymentBrandCard: React.FC<{ code: string }> = ({ code }) => {
     return (
       <div className="w-28 h-14 rounded-xl bg-[#FFEB00] flex items-center justify-center border border-yellow-200/70 shrink-0 shadow-md overflow-hidden">
         <img
-          src={GAME_ARTWORK.wavepayLogo}
+          src={resolveAssetUrl(GAME_ARTWORK.wavepayLogo)}
           alt="Wave Money"
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain p-1"
@@ -51,7 +51,7 @@ const PaymentBrandCard: React.FC<{ code: string }> = ({ code }) => {
   return (
     <div className="w-28 h-14 rounded-xl bg-white flex items-center justify-center px-2 gap-1.5 border border-rose-300/50 shrink-0 shadow-md overflow-hidden">
       <img
-        src={GAME_ARTWORK.ayapayLogo}
+        src={resolveAssetUrl(GAME_ARTWORK.ayapayLogo)}
         alt="AYA Pay"
         referrerPolicy="no-referrer"
         className="w-9 h-9 object-contain shrink-0"

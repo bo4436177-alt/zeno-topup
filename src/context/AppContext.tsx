@@ -1,4 +1,6 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { demoStore } from '../lib/demoStore';
+import { resolveAssetUrl } from '../lib/utils';
 import {
   AppTab,
   Banner,
@@ -14,6 +16,222 @@ import {
   UserProfile,
   WalletTopupRequest,
 } from '../types';
+
+function normalizeCatalogPayload(data: {
+  categories: Category[];
+  products: Product[];
+  banners: Banner[];
+  paymentMethods: PaymentMethod[];
+}) {
+  return {
+    categories: (data.categories || []).map((c) => ({
+      ...c,
+      imageUrl: resolveAssetUrl(c.imageUrl),
+    })),
+    products: (data.products || []).map((p) => ({
+      ...p,
+      imageUrl: resolveAssetUrl(p.imageUrl),
+    })),
+    banners: (data.banners || []).map((b) => ({
+      ...b,
+      imageUrl: resolveAssetUrl(b.imageUrl),
+    })),
+    paymentMethods: data.paymentMethods || [],
+  };
+}
+
+function getDemoUid(activeToken: string | null | undefined): string {
+  if (!activeToken || !activeToken.startsWith('demo-token:')) {
+    throw new Error('Authentication required (401)');
+  }
+  return activeToken.slice('demo-token:'.length);
+}
+
+async function handleDemoApi<T>(
+  url: string,
+  options: RequestInit,
+  activeToken: string | null | undefined
+): Promise<T> {
+  const method = (options.method || 'GET').toUpperCase();
+  const body =
+    typeof options.body === 'string' && options.body
+      ? (JSON.parse(options.body) as Record<string, unknown>)
+      : {};
+
+  if (url === '/api/catalog' && method === 'GET') {
+    return demoStore.getCatalog() as T;
+  }
+  if (url === '/api/admin/status' && method === 'GET') {
+    return demoStore.getAdminStatus() as T;
+  }
+  if (url === '/api/top-buyers' && method === 'GET') {
+    return { topBuyers: demoStore.getTopBuyers() } as T;
+  }
+  if (url === '/api/auth/signup' && method === 'POST') {
+    return (await demoStore.signUp(
+      body as {
+        displayName: string;
+        email?: string;
+        phone?: string;
+        password: string;
+        preferredLanguage: Language;
+      }
+    )) as T;
+  }
+  if (url === '/api/auth/login' && method === 'POST') {
+    return (await demoStore.login(
+      String(body.identifier || ''),
+      String(body.password || '')
+    )) as T;
+  }
+  if (url === '/api/admin/claim' && method === 'POST') {
+    return (await demoStore.claimAdmin(
+      body as { displayName?: string; email?: string; password: string }
+    )) as T;
+  }
+  if (url === '/api/admin/login' && method === 'POST') {
+    return (await demoStore.adminLogin(
+      String(body.identifier || ''),
+      String(body.password || '')
+    )) as T;
+  }
+
+  const uid = getDemoUid(activeToken);
+
+  if (url === '/api/auth/me' && method === 'GET') {
+    return { user: demoStore.getAuthedSnapshot(uid).user } as T;
+  }
+  if (url === '/api/orders' && method === 'GET') {
+    return { orders: demoStore.getAuthedSnapshot(uid).orders } as T;
+  }
+  if (url === '/api/wallet/topups' && method === 'GET') {
+    return { topups: demoStore.getAuthedSnapshot(uid).topups } as T;
+  }
+  if (url === '/api/notifications' && method === 'GET') {
+    return { notifications: demoStore.getAuthedSnapshot(uid).notifications } as T;
+  }
+  if (url === '/api/admin/customers' && method === 'GET') {
+    return { customers: demoStore.getAuthedSnapshot(uid).customers } as T;
+  }
+  if (url === '/api/profile' && method === 'PATCH') {
+    return { user: demoStore.updateProfile(uid, body) } as T;
+  }
+  if (url === '/api/orders' && method === 'POST') {
+    return {
+      order: demoStore.placeOrder(
+        uid,
+        body as Parameters<typeof demoStore.placeOrder>[1]
+      ),
+    } as T;
+  }
+  if (url === '/api/wallet/topup' && method === 'POST') {
+    demoStore.submitWalletTopup(
+      uid,
+      body as Parameters<typeof demoStore.submitWalletTopup>[1]
+    );
+    return { ok: true } as T;
+  }
+  if (url === '/api/notifications/read-all' && method === 'POST') {
+    demoStore.markAllNotificationsRead(uid);
+    return { ok: true } as T;
+  }
+  if (url === '/api/admin/seed' && method === 'POST') {
+    demoStore.restoreDefaultCatalog();
+    return { ok: true } as T;
+  }
+  if (url === '/api/admin/categories' && method === 'POST') {
+    demoStore.saveCategory(body as Partial<Category>);
+    return { ok: true } as T;
+  }
+  if (url === '/api/admin/products' && method === 'POST') {
+    demoStore.saveProduct(body as Partial<Product>);
+    return { ok: true } as T;
+  }
+  if (url === '/api/admin/banners' && method === 'POST') {
+    demoStore.saveBanner(body as Partial<Banner>);
+    return { ok: true } as T;
+  }
+
+  let match: RegExpMatchArray | null = null;
+
+  if ((match = url.match(/^\/api\/orders\/([^/]+)\/payment$/)) && method === 'PATCH') {
+    demoStore.submitPaymentReference(
+      uid,
+      match[1],
+      String(body.paymentReference || ''),
+      body.paymentNote ? String(body.paymentNote) : undefined,
+      {
+        senderName: body.senderName ? String(body.senderName) : undefined,
+        senderPhone: body.senderPhone ? String(body.senderPhone) : undefined,
+        screenshotUrl: body.screenshotUrl ? String(body.screenshotUrl) : undefined,
+      }
+    );
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/orders\/([^/]+)\/cancel$/)) && method === 'PATCH') {
+    demoStore.cancelCustomerOrder(uid, match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/notifications\/([^/]+)\/read$/)) && method === 'PATCH') {
+    demoStore.markNotificationRead(uid, match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/orders\/([^/]+)\/verify-payment$/)) && method === 'POST') {
+    demoStore.adminVerifyPayment(uid, match[1], body.adminNote ? String(body.adminNote) : undefined);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/orders\/([^/]+)\/status$/)) && method === 'PATCH') {
+    demoStore.adminUpdateOrderStatus(
+      uid,
+      match[1],
+      body.status as OrderStatus,
+      body.adminNote ? String(body.adminNote) : undefined
+    );
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/wallet\/topups\/([^/]+)\/approve$/)) && method === 'POST') {
+    demoStore.adminApproveWalletTopup(
+      uid,
+      match[1],
+      body.adminNote ? String(body.adminNote) : undefined
+    );
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/wallet\/topups\/([^/]+)\/reject$/)) && method === 'POST') {
+    demoStore.adminRejectWalletTopup(
+      uid,
+      match[1],
+      body.adminNote ? String(body.adminNote) : undefined
+    );
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/categories\/([^/]+)$/)) && method === 'DELETE') {
+    demoStore.deleteCategory(match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/products\/([^/]+)\/visibility$/)) && method === 'PATCH') {
+    demoStore.toggleProductVisibility(match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/products\/([^/]+)$/)) && method === 'DELETE') {
+    demoStore.deleteProduct(match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/banners\/([^/]+)$/)) && method === 'DELETE') {
+    demoStore.deleteBanner(match[1]);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/payment-methods\/([^/]+)$/)) && method === 'PUT') {
+    demoStore.savePaymentMethod(body as unknown as PaymentMethod);
+    return { ok: true } as T;
+  }
+  if ((match = url.match(/^\/api\/admin\/customers\/([^/]+)\/role$/)) && method === 'PATCH') {
+    demoStore.setUserRole(match[1], body.role === 'admin' ? 'admin' : 'customer');
+    return { ok: true } as T;
+  }
+
+  throw new Error('Action not supported in demo mode.');
+}
 
 interface ConfirmDialogState {
   title: string;
@@ -182,9 +400,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const demoModeRef = useRef(false);
+
   const apiFetch = useCallback(
     async <T,>(url: string, options: RequestInit = {}, overrideToken?: string): Promise<T> => {
       const activeToken = overrideToken ?? token;
+      if (demoModeRef.current) {
+        return handleDemoApi<T>(url, options, activeToken);
+      }
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
         ...(options.headers as Record<string, string> | undefined),
@@ -192,10 +415,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (activeToken) {
         headers.Authorization = `Bearer ${activeToken}`;
       }
-      const res = await fetch(url, { ...options, headers });
+      let res: Response;
+      try {
+        res = await fetch(url, { ...options, headers });
+      } catch {
+        // Network failure -> switch cleanly into local browser demo mode
+        demoModeRef.current = true;
+        return handleDemoApi<T>(url, options, activeToken);
+      }
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      if (!isJson) {
+        // Static host (e.g., GitHub Pages returning HTML 404/200) -> use safe local demo mode
+        demoModeRef.current = true;
+        return handleDemoApi<T>(url, options, activeToken);
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || `Request failed (${res.status})`);
+        throw new Error(
+          (data as { error?: string }).error || `Request failed (${res.status})`
+        );
       }
       return data as T;
     },
@@ -211,12 +450,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           banners: Banner[];
           paymentMethods: PaymentMethod[];
         }>('/api/catalog', {}, overrideToken);
-        setCategories(data.categories);
-        setProducts(data.products);
-        setBanners(data.banners);
-        setPaymentMethods(data.paymentMethods);
-      } catch (err) {
-        console.error('Catalog load error:', err);
+        const normalized = normalizeCatalogPayload(data);
+        setCategories(normalized.categories);
+        setProducts(normalized.products);
+        setBanners(normalized.banners);
+        setPaymentMethods(normalized.paymentMethods);
+      } catch {
+        demoModeRef.current = true;
+        const normalized = normalizeCatalogPayload(demoStore.getCatalog());
+        setCategories(normalized.categories);
+        setProducts(normalized.products);
+        setBanners(normalized.banners);
+        setPaymentMethods(normalized.paymentMethods);
       } finally {
         setCatalogLoading(false);
       }
@@ -295,9 +540,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [refreshCatalog, refreshTopBuyers, refreshAuthedData]);
 
   useEffect(() => {
-    refreshCatalog();
-    refreshAdminStatus();
-    refreshTopBuyers();
+    (async () => {
+      await refreshCatalog();
+      await Promise.all([refreshAdminStatus(), refreshTopBuyers()]);
+    })();
   }, []);
 
   // Poll live order & notification updates while signed in

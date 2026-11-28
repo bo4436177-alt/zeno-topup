@@ -245,8 +245,8 @@ function loadStore(): StoreDatabase {
     parsed.adminConfig = {};
     changed = true;
   }
-  if (!parsed.adminConfig.sessionSecret) {
-    parsed.adminConfig.sessionSecret = crypto.randomBytes(32).toString('hex');
+  if (parsed.adminConfig.sessionSecret) {
+    delete parsed.adminConfig.sessionSecret;
     changed = true;
   }
   if (!parsed.categories || parsed.categories.length === 0) {
@@ -263,6 +263,27 @@ function loadStore(): StoreDatabase {
   return parsed;
 }
 
+function loadOrCreateSessionSecret(): string {
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim()) {
+    return process.env.SESSION_SECRET.trim();
+  }
+  const secretPath = path.join(DATA_DIR, '.session_secret');
+  try {
+    if (fs.existsSync(secretPath)) {
+      const existing = fs.readFileSync(secretPath, 'utf-8').trim();
+      if (existing) return existing;
+    }
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const generated = crypto.randomBytes(32).toString('hex');
+    fs.writeFileSync(secretPath, generated, { encoding: 'utf-8', mode: 0o600 });
+    return generated;
+  } catch {
+    return crypto.randomBytes(32).toString('hex');
+  }
+}
+
 function saveStoreSync(dbData: StoreDatabase): void {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -273,8 +294,7 @@ function saveStoreSync(dbData: StoreDatabase): void {
 }
 
 let dbState: StoreDatabase = loadStore();
-const SESSION_SECRET =
-  process.env.SESSION_SECRET || dbState.adminConfig.sessionSecret || crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET = loadOrCreateSessionSecret();
 
 function commitDb(): void {
   saveStoreSync(dbState);
@@ -1608,6 +1628,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
+    app.use('/zeno-topup', express.static(distPath));
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
