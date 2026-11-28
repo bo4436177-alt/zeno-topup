@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Game Category",
+      "description": "A supported game or digital product category in ZENO TOPUP.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameMm": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 500 },
+        "descriptionMm": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 200000 },
+        "requiresServerId": { "type": "boolean" },
+        "playerIdLabel": { "type": "string", "maxLength": 60 },
+        "playerIdLabelMm": { "type": "string", "maxLength": 100 },
+        "serverIdLabel": { "type": "string", "maxLength": 60 },
+        "serverIdLabelMm": { "type": "string", "maxLength": 100 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nameMm", "slug", "imageUrl", "requiresServerId", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Top-Up Product Package",
+      "description": "An editable game currency package, membership, pass, or digital voucher.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameMm": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "packageType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "amountLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "priceMmk": { "type": "number" },
+        "originalPriceMmk": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 200000 },
+        "description": { "type": "string", "maxLength": 500 },
+        "descriptionMm": { "type": "string", "maxLength": 600 },
+        "isPopular": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isVisible": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "categoryName", "name", "nameMm", "packageType", "amountLabel", "priceMmk", "isPopular", "isFeatured", "isVisible", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Promotional Banner",
+      "description": "Carousel promotional banner displayed on the home page.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleMm": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "subtitleMm": { "type": "string", "maxLength": 320 },
+        "ctaText": { "type": "string", "maxLength": 40 },
+        "ctaTextMm": { "type": "string", "maxLength": 60 },
+        "targetCategoryId": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 200000 },
+        "isActive": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleMm", "imageUrl", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "PaymentMethod": {
+      "title": "Payment Account Method",
+      "description": "Local Myanmar payment method details (KPay, WavePay, AYA Pay).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "enum": ["KPAY", "WAVEPAY", "AYAPAY"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "nameMm": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accountNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "instructions": { "type": "string", "maxLength": 500 },
+        "instructionsMm": { "type": "string", "maxLength": 600 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "nameMm", "accountName", "accountNumber", "instructions", "instructionsMm", "isActive", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "Customer / Admin User Profile",
+      "description": "User account profile stored privately for the owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "mm"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "Authorized Admin Record",
+      "description": "Maps authorized admin UIDs for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Top-Up Order",
+      "description": "Customer top-up order with manual payment verification and timeline status.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productAmountLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "unitPriceMmk": { "type": "number" },
+        "quantity": { "type": "number" },
+        "totalPriceMmk": { "type": "number" },
+        "playerId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "serverId": { "type": "string", "maxLength": 40 },
+        "paymentMethodId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "paymentMethodName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentNote": { "type": "string", "maxLength": 300 },
+        "paymentVerified": { "type": "boolean" },
+        "paymentVerifiedBy": { "type": "string", "maxLength": 128 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Payment Submitted", "Payment Verified", "Processing", "Completed", "Cancelled"]
+        },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "statusHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode", "userId", "customerName", "customerPhone", "categoryId", "categoryName",
+        "productId", "productName", "productAmountLabel", "unitPriceMmk", "quantity",
+        "totalPriceMmk", "playerId", "paymentMethodId", "paymentMethodName",
+        "paymentVerified", "status", "statusHistory", "createdAt", "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Customer Notification",
+      "description": "Order and payment status notifications scoped to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "titleMm": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "messageMm": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "type": { "type": "string", "enum": ["order", "payment", "promo"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "titleMm", "message", "messageMm", "type", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable game categories; admin-only writes."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable visible packages (admins see all); admin-only writes."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Publicly readable active promo banners; admin-only writes."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Publicly readable active payment account info; admin-only writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-protected user profiles readable only by owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin lookup table."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Top-up orders isolated per customer (owner or admin only)."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications for order and payment updates."
+    }
+  }
+}

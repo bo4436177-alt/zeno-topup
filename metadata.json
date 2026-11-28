@@ -1,0 +1,6 @@
+{
+  "name": "ZENO TOPUP",
+  "description": "ZENO TOPUP — Futuristic Game Top-Up & Digital Store for Mobile Legends, PUBG Mobile, Free Fire, Roblox, and digital vouchers with Myanmar & English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
